@@ -38,7 +38,7 @@
 
     luciole = {
       url = "github:noctalia-dev/luciole/cachix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # inputs.nixpkgs.follows = "nixpkgs"; # Omit this to get cachix working
     };
   };
 
