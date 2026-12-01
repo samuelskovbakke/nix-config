@@ -1,11 +1,17 @@
 # Header/comments are shared; the actual output blocks are wholesale
 # per-host since desktop (3 named monitors) and laptop (built-in panel +
 # occasional HDMI dock) don't have any layout in common.
-{hostname, ...}: let
+{
+  hostname,
+  leftmon,
+  middlemon,
+  rightmon,
+  ...
+}: let
   outputs =
     {
       desktop = ''
-        output "PNP(AOC) Q27G4 1O0R3HA008126" { // Left monitor PNP(AOC) Q27G4 1O0R3HA008126
+        output "${leftmon}" { // Left monitor PNP(AOC) Q27G4 1O0R3HA008126
             // Uncomment this line to disable this output.
             // off
 
@@ -35,10 +41,10 @@
             // automatically.
             position x=-2560 y=560
         }
-        output "PNP(AOC) Q27G4 1O0QAHA011808" { // Middle monitor PNP(AOC) Q27G4 1O0QAHA011808
+        output "${middlemon}" { // Middle monitor PNP(AOC) Q27G4ZD RK2S3JA030933 
             // off
             focus-at-startup
-            mode "2560x1440@180.001"
+            mode "2560x1440@280.000"
 
             scale 1
 
@@ -46,9 +52,9 @@
 
             position x=0 y=560
         }
-        output "ASUSTek COMPUTER INC VG27A R7LMQS013977" { // Right monitor ASUSTek COMPUTER INC VG27A R7LMQS013977
+        output "${rightmon}" { // Right monitor PNP(AOC) Q27G4 1O0QAHA011808
             // off
-            mode "2560x1440@164.999"
+            mode "2560x1440@180.001"
 
             scale 1
 

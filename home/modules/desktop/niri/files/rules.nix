@@ -4,31 +4,37 @@
 # assignment (desktop pins apps to specific monitors by output name; laptop
 # has one screen so it doesn't bother) and desktop's extra steam-fullscreen
 # rule, which laptop doesn't have.
-{hostname, ...}: let
+{
+  hostname,
+  leftmon,
+  middlemon,
+  rightmon,
+  ...
+}: let
   appWorkspaceRules =
     {
       desktop = ''
         workspace "browser" {
-          open-on-output "PNP(AOC) Q27G4 1O0QAHA011808"
+          open-on-output "${middlemon}"
           // open-on-output "DP-3"
         }
 
         workspace "discord" {
-          open-on-output "PNP(AOC) Q27G4 1O0R3HA008126"
+          open-on-output "${leftmon}"
           // open-on-output "DP-1"
         }
         workspace "mail" {
-          open-on-output "PNP(AOC) Q27G4 1O0R3HA008126"
+          open-on-output "${leftmon}"
           // open-on-output "DP-1"
         }
 
         workspace "terminal" {
-          open-on-output "ASUSTek COMPUTER INC VG27A R7LMQS013977"
+          open-on-output "${rightmon}"
           // open-on-output "DP-2"
         }
 
         workspace "games" {
-          open-on-output "PNP(AOC) Q27G4 1O0QAHA011808"
+          open-on-output "${middlemon}"
           // open-on-output "DP-3"
         }
 

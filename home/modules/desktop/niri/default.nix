@@ -7,7 +7,12 @@
   # "laptop" / ...), threaded through to home-manager via extraSpecialArgs in
   # nixos/modules/home-manager.nix.
   hostname = host.hostname or "laptop";
-  args = {inherit hostname lib;};
+  args = {
+    inherit hostname lib;
+    leftmon = host.leftmon or null;
+    middlemon = host.middlemon or null;
+    rightmon = host.rightmon or null;
+  };
 
   # Truly static, identical on both machines.
   staticFiles = ["config.kdl" "env.kdl" "layout.kdl" "swipe-window.kdl"];
