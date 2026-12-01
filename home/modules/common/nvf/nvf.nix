@@ -65,6 +65,19 @@
         enable = true;
         lazygit.enable = true;
       };
+
+      notes.orgmode = {
+        enable = true;
+        treesitter.enable = true;
+        setupOpts = {
+          org_agenda_files = [
+            "~/Documents/org/*"
+            "~/my-orgs/**/*"
+          ];
+          "org_todo_keywords" = ["TODO" "|" "ONGOING" "|" "DONE"];
+          org_default_notes_file = "~/Documents/org/notes.org";
+        };
+      };
     };
   };
 }
