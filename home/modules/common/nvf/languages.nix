@@ -54,7 +54,7 @@
         format.enable = true;
       };
       css.enable = true;
-      haskell.enable = true;
+      # haskell.enable = true;
       java.enable = true;
       lua.enable = true;
       make.enable = true;
