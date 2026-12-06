@@ -57,6 +57,9 @@
         isMultiMonitor = true;
         xRes = "2560";
         yRes = "1440";
+        leftmon = "PNP(AOC) Q27G4 1O0R3HA008126";
+        middlemon = "PNP(AOC) Q27G4ZD RK2S3JA030933";
+        rightmon = "PNP(AOC) Q27G4 1O0QAHA011808";
       }
       {
         hostname = "laptop";
