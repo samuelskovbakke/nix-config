@@ -30,7 +30,8 @@
       "x-scheme-handler/https" = ["zen-beta.desktop"];
 
       # Directories
-      "inode/directory" = ["org.gnome.Nautilus.desktop"];
+      "inode/directory" = "dev.noctalia.luciole.desktop";
+      "application/x-gnome-saved-search" = "dev.noctalia.luciole.desktop";
     };
   };
 }
