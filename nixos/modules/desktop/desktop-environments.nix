@@ -1,4 +1,5 @@
 {
+  inputs,
   config,
   lib,
   pkgs,
@@ -42,13 +43,17 @@ with lib; {
         enable = true;
 
         # This is the important part
-        extraPortals = with pkgs; [
-          xdg-desktop-portal-wlr
-          xdg-desktop-portal-gtk
+        extraPortals = [
+          pkgs.xdg-desktop-portal-wlr
+          pkgs.xdg-desktop-portal-gtk
           # xdg-desktop-portal-gnome
+          inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
 
-        config.common.default = ["gtk" "wlr"];
+        config.common = {
+          default = ["gtk" "wlr"];
+          "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
+        };
       };
 
       security.polkit.enable = true;
