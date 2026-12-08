@@ -71,8 +71,9 @@
             position x=0 y=0
         }
 
-        output "HDMI-A-4" {
-          position x=0 y=-1440
+        output "ASUSTek COMPUTER INC VG27A R7LMQS013977" {
+          mode "2560x1440@144.006"
+          position x=-2560 y=0
         }
       '';
       worktop = ''

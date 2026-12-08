@@ -85,9 +85,18 @@
         }
       '';
       laptop = ''
-        workspace "browser"
-        workspace "discord"
-        workspace "terminal"
+        workspace "browser" {
+          open-on-output "ASUSTek COMPUTER INC VG27A R7LMQS013977"
+        }
+
+        workspace "discord" {
+          open-on-output "ASUSTek COMPUTER INC VG27A R7LMQS013977"
+        }
+
+        workspace "terminal" {
+          open-on-output "ASUSTek COMPUTER INC VG27A R7LMQS013977"
+        }
+
 
         window-rule {
           match title="^$"
