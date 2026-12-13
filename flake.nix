@@ -34,8 +34,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    millennium.url = "github:SteamClientHomebrew/Millennium/next?dir=packages/nix";
-
     luciole = {
       url = "github:noctalia-dev/luciole/cachix";
       # inputs.nixpkgs.follows = "nixpkgs"; # Omit this to get cachix working
@@ -100,7 +98,7 @@
           homeStateVersion = host.stateVersion;
         };
         modules = [
-          {nixpkgs.overlays = [inputs.millennium.overlays.default];}
+          {nixpkgs.overlays = [];}
           ./hosts/${host.hostname}/configuration.nix
           stylix.nixosModules.stylix
         ];

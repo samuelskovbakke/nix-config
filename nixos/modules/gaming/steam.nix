@@ -1,11 +1,6 @@
 {pkgs, ...}: {
   programs.steam = {
     enable = true;
-    /*
-       package = pkgs.millennium-steam.override {
-      extraArgs = "-cef-disable-gpu-compositing";
-    };
-    */
     package = pkgs.steam.override {
       extraArgs = "-cef-disable-gpu-compositing";
     };
