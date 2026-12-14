@@ -1,37 +1,74 @@
 {
   programs.nvf.settings.vim.keymaps = [
+    # --- Escape sequences ---
     {
       key = "jj";
       mode = ["i"];
       silent = true;
       action = "<Esc>";
     }
+    {
+      key = "jk";
+      mode = ["i"];
+      silent = true;
+      action = "<Esc>";
+    }
+
+    # ----------------------
 
     # --- Orgmode ---
 
     {
       key = "<leader>of";
-      mode = "n";
+      mode = ["n"];
       silent = true;
       desc = "Find Org files";
-      lua = true;
-      action = ''
-        function()
-          require("telescope.builtin").find_files({
-            prompt_title = "Org Files",
-            search_dirs = {
-              vim.fn.expand("~/Documents/org"),
-              vim.fn.expand("~/my-orgs"),
-            },
-            find_command = {
-              "find", ".", "-type", "f", "-name", "*.org"
-            },
-          })
-        end
-      '';
+      action = ''<cmd>lua Snacks.picker.files({dirs = {vim.fn.expand("~/Documents/org"),},ft = "org",})<cr>'';
     }
 
-    # ---------------
+    # ----------------------
+
+    # --- Snacks Picker ---
+
+    {
+      key = "<leader>ff";
+      mode = ["n"];
+      silent = true;
+      desc = "Find Files";
+      action = "<cmd>lua Snacks.picker.files()<cr>";
+    }
+
+    {
+      key = "<leader>fb";
+      mode = ["n"];
+      silent = true;
+      desc = "Find Buffers";
+      action = "<cmd>lua Snacks.picker.buffers()<cr>";
+    }
+
+    {
+      key = "<leader>fg";
+      mode = ["n"];
+      silent = true;
+      desc = "Live Grep";
+      action = "<cmd>lua Snacks.picker.grep()<cr>";
+    }
+
+    {
+      key = "<leader>fr";
+      mode = ["n"];
+      silent = true;
+      desc = "Recent Files";
+      action = "<cmd>lua Snacks.picker.recent()<cr>";
+    }
+
+    {
+      key = "<leader>fh";
+      mode = ["n"];
+      silent = true;
+      desc = "Help Pages";
+      action = "<cmd>lua Snacks.picker.help()<cr>";
+    }
 
     {
       mode = ["n"];
@@ -39,6 +76,8 @@
       action = "<cmd>lua Snacks.picker.projects()<cr>";
       desc = "Search Projects";
     }
+
+    # ----------------------
 
     {
       mode = ["i" "x" "n" "s"];

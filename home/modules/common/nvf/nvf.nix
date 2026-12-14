@@ -57,7 +57,7 @@
           }
         ];
       };
-      telescope.enable = true;
+      # telescope.enable = true;
       visuals.nvim-web-devicons.enable = true;
 
       git.enable = true;
