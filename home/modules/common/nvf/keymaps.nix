@@ -34,6 +34,13 @@
     # ---------------
 
     {
+      mode = ["n"];
+      key = "<leader>p";
+      action = "<cmd>lua Snacks.picker.projects()<cr>";
+      desc = "Search Projects";
+    }
+
+    {
       mode = ["i" "x" "n" "s"];
       key = "<F1>";
       action = "<Esc>";
