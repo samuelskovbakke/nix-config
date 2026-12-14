@@ -7,6 +7,32 @@
       action = "<Esc>";
     }
 
+    # --- Orgmode ---
+
+    {
+      key = "<leader>of";
+      mode = "n";
+      silent = true;
+      desc = "Find Org files";
+      lua = true;
+      action = ''
+        function()
+          require("telescope.builtin").find_files({
+            prompt_title = "Org Files",
+            search_dirs = {
+              vim.fn.expand("~/Documents/org"),
+              vim.fn.expand("~/my-orgs"),
+            },
+            find_command = {
+              "find", ".", "-type", "f", "-name", "*.org"
+            },
+          })
+        end
+      '';
+    }
+
+    # ---------------
+
     {
       mode = ["i" "x" "n" "s"];
       key = "<F1>";
