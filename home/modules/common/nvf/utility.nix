@@ -9,6 +9,7 @@
       setupOpts = {
         bigfile.enabled = true;
         quickfile.enabled = true;
+        explorer.enabled = true;
         dashboard = {
           enabled = true;
 
@@ -65,10 +66,12 @@
         input.enabled = true;
         notifier.enabled = true;
         scope.enabled = true;
-        # scroll.enabled = true;
-        statuscolumn.enabled = false;
+        scroll.enabled = true;
+        statuscolumn.enabled = true;
         toggle.enabled = false;
         words.enabled = true;
+        image.enabled = true;
+        lazygit.enabled = true;
       };
     };
   };
