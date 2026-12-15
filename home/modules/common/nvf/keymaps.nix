@@ -31,6 +31,16 @@
     # --- Snacks Picker ---
 
     {
+      mode = ["n"];
+      key = "<leader>e";
+      action = ''
+        <cmd>lua Snacks.explorer.reveal()<cr>
+      '';
+      desc = "Toggle Snacks Explorer";
+      silent = true;
+    }
+
+    {
       key = "<leader>ff";
       mode = ["n"];
       silent = true;
@@ -77,22 +87,43 @@
       desc = "Search Projects";
     }
 
+    {
+      mode = ["n"];
+      key = "<leader>bd";
+      action = ''
+        function()
+          Snacks.bufdelete()
+        end
+      '';
+      desc = "Delete Buffer";
+      lua = true;
+    }
+
+    {
+      mode = ["n"];
+      key = "<leader>bo";
+      action = ''
+        function()
+          Snacks.bufdelete.other()
+        end
+      '';
+      desc = "Delete Other Buffers";
+      lua = true;
+    }
+
+    {
+      mode = ["n"];
+      key = "<leader>gg";
+      action = "<cmd>lua Snacks.lazygit.open()<cr>";
+      desc = "Open Lazygit";
+    }
+
     # ----------------------
 
     {
       mode = ["i" "x" "n" "s"];
       key = "<F1>";
       action = "<Esc>";
-    }
-
-    {
-      mode = ["n"];
-      key = "<leader>e";
-      action = ''
-        <cmd>Neotree toggle<cr>
-      '';
-      desc = "Toggle Neotree";
-      silent = true;
     }
 
     {
@@ -146,39 +177,6 @@
       desc = "Go page up and center";
       noremap = false;
     }
-    /*
-    {
-      mode = ["n"];
-      key = "<C-h>";
-      action = "<C-w>h";
-      desc = "Go to Left Window";
-      noremap = false;
-    }
-
-    {
-      mode = ["n"];
-      key = "<C-j>";
-      action = "<C-w>j";
-      desc = "Go to Lower Window";
-      noremap = false;
-    }
-
-    {
-      mode = ["n"];
-      key = "<C-k>";
-      action = "<C-w>k";
-      desc = "Go to Upper Window";
-      noremap = false;
-    }
-
-    {
-      mode = ["n"];
-      key = "<C-l>";
-      action = "<C-w>l";
-      desc = "Go to Right Window";
-      noremap = false;
-    }
-    */
     {
       mode = ["n"];
       key = "<C-h>";
@@ -207,35 +205,6 @@
       desc = "Go to Right Window";
       lua = true;
     }
-    /*
-    {
-      mode = ["n"];
-      key = "<C-Up>";
-      action = "<cmd>resize +2<cr>";
-      desc = "Increase Window Height";
-    }
-
-    {
-      mode = ["n"];
-      key = "<C-Down>";
-      action = "<cmd>resize -2<cr>";
-      desc = "Decrease Window Height";
-    }
-
-    {
-      mode = ["n"];
-      key = "<C-Left>";
-      action = "<cmd>vertical resize -2<cr>";
-      desc = "Decrease Window Width";
-    }
-
-    {
-      mode = ["n"];
-      key = "<C-Right>";
-      action = "<cmd>vertical resize +2<cr>";
-      desc = "Increase Window Width";
-    }
-    */
     {
       mode = ["n"];
       key = "<C-Up>";
@@ -347,30 +316,6 @@
       key = "<leader>`";
       action = "<cmd>e #<cr>";
       desc = "Switch to Other Buffer";
-    }
-
-    {
-      mode = ["n"];
-      key = "<leader>bd";
-      action = ''
-        function()
-          Snacks.bufdelete()
-        end
-      '';
-      desc = "Delete Buffer";
-      lua = true;
-    }
-
-    {
-      mode = ["n"];
-      key = "<leader>bo";
-      action = ''
-        function()
-          Snacks.bufdelete.other()
-        end
-      '';
-      desc = "Delete Other Buffers";
-      lua = true;
     }
 
     {
@@ -493,26 +438,25 @@
       action = ">gv";
     }
 
-    # {
-    #   mode = ["n"];
-    #   key = "gco";
-    #   action = "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>";
-    #   desc = "Add Comment Below";
-    # }
-    #
-    # {
-    #   mode = ["n"];
-    #   key = "gcO";
-    #   action = "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>";
-    #   desc = "Add Comment Above";
-    # }
+    {
+      mode = ["n"];
+      key = "gco";
+      action = "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>";
+      desc = "Add Comment Below";
+    }
 
     {
       mode = ["n"];
-      key = "<leader>dn";
+      key = "gcO";
+      action = "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>";
+      desc = "Add Comment Above";
+    }
+
+    {
+      mode = ["n"];
+      key = "]d";
       action = "<cmd>lua vim.diagnostic.jump({count=1, float=true})<cr>";
       desc = "Next Diagnostic";
-      # lua = true;
     }
 
     {
@@ -520,7 +464,6 @@
       key = "[d";
       action = "<cmd>diagnostic.jump({count=-1, float=true})<cr>";
       desc = "Prev Diagnostic";
-      # lua = true;
     }
 
     {
@@ -528,7 +471,6 @@
       key = "]e";
       action = "<cmd>diagnostic.jump({severity=vim.diagnostic.severity.ERROR, count=1, float=true})<cr>";
       desc = "Next Error";
-      # lua = true;
     }
 
     {
@@ -536,7 +478,6 @@
       key = "[e";
       action = "<cmd>diagnostic.jump({severity=vim.diagnostic.severity.ERROR, count=-1, float=true})<cr>";
       desc = "Prev Error";
-      # lua = true;
     }
 
     {
@@ -544,7 +485,6 @@
       key = "]w";
       action = "<cmd>diagnostic.jump({severity=vim.diagnostic.severity.WARN, count=1, float=true})<cr>";
       desc = "Next Warning";
-      # lua = true;
     }
 
     {
@@ -552,7 +492,6 @@
       key = "[w";
       action = "<cmd>diagnostic.jump({severity=vim.diagnostic.severity.WARN, count=-1, float=true})<cr>";
       desc = "Prev Warning";
-      # lua = true;
     }
 
     {
