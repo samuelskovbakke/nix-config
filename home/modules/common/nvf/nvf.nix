@@ -34,7 +34,6 @@
           };
         };
         cheatsheet.enable = true; # allow quickly opening a categorized list of your shortcuts
-        # hardtime-nvim.enable = true; # discourage inefficient navigation (e.g., overusing arrow keys)
       };
 
       autopairs.nvim-autopairs.enable = true;
@@ -50,7 +49,6 @@
           }
         ];
       };
-      # telescope.enable = true;
       visuals.nvim-web-devicons.enable = true;
 
       git.enable = true;
