@@ -11,7 +11,7 @@
         };
       };
       trouble.enable = true; # Window to search through errors and warnings.
-      lspSignature.enable = false; # Shows a method signature, i.e. which arguments it takes etc.
+      lspSignature.enable = true; # Shows a method signature, i.e. which arguments it takes etc.
       mappings = {
         codeAction = null;
         hover = null;
