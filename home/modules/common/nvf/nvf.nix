@@ -37,13 +37,6 @@
         # hardtime-nvim.enable = true; # discourage inefficient navigation (e.g., overusing arrow keys)
       };
 
-      filetree.neo-tree = {
-        enable = true;
-        setupOpts = {
-          enable_cursor_hijack = true;
-        };
-      };
-
       autopairs.nvim-autopairs.enable = true;
       autocomplete.nvim-cmp = {
         enable = true;
