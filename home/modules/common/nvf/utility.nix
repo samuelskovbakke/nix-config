@@ -72,6 +72,7 @@
         words.enabled = true;
         image.enabled = true;
         lazygit.enabled = true;
+        picker.enabled = true;
       };
     };
   };
