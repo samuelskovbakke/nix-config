@@ -73,6 +73,7 @@
         image.enabled = true;
         lazygit.enabled = true;
         picker.enabled = true;
+        animate.enabled = true;
       };
     };
   };
