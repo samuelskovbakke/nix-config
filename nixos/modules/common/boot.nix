@@ -1,9 +1,4 @@
-{
-  pkgs,
-  lib,
-  host,
-  ...
-}: {
+{pkgs, ...}: {
   environment.systemPackages = [pkgs.sbctl];
 
   boot.loader.efi.canTouchEfiVariables = true;
@@ -27,12 +22,5 @@
   boot.loader.limine = {
     enable = true;
     # secureBoot.enable = true;
-    extraEntries = lib.mkIf (host.hostname == "desktop") ''
-      /CachyOS (VR)
-          protocol: linux
-          module_path: boot():/8404cfeac82545898f8baf3a2a5483e6/linux-cachyos/initramfs
-          path: boot():/8404cfeac82545898f8baf3a2a5483e6/linux-cachyos/vmlinuz
-          cmdline: quiet nowatchdog splash rw rootflags=subvol=/@ root=UUID=c347cdfe-8a56-4ed5-80bd-ec965e4bf945
-    '';
   };
 }
