@@ -46,16 +46,13 @@ in
       install -dm755 "$out/share/fonts"
       cp -r "$out/share/sddm/themes/hyprddm/Fonts/." "$out/share/fonts"
 
-      # Update metadata.desktop to load the chosen subtheme
-      metaFile="$out/share/sddm/themes/hyprddm/metadata.desktop"
-      if [ -f "$metaFile" ]; then
-        substituteInPlace "$metaFile" \
-          --replace "ConfigFile=Themes/astronaut.conf" "ConfigFile=Themes/${theme}.conf"
-      fi
+      # Point metadata.desktop at the chosen subtheme (fails if the line is missing)
+      substituteInPlace "$out/share/sddm/themes/hyprddm/metadata.desktop" \
+        --replace-fail "ConfigFile=Themes/astronaut.conf" "ConfigFile=Themes/${theme}.conf"
 
-       ${lib.optionalString (lib.isAttrs themeConfig) ''
-        install -dm755 "$themeDir/Themes"
-        cp ${overwriteConfig} $themeDir/Themes/${theme}.conf.user
+      ${lib.optionalString (lib.isAttrs themeConfig) ''
+        install -dm755 "$out/share/sddm/themes/hyprddm/Themes"
+        cp ${overwriteConfig} "$out/share/sddm/themes/hyprddm/Themes/${theme}.conf.user"
       ''}
 
       runHook postInstall
@@ -69,10 +66,10 @@ in
       echo ${kdePackages.qtvirtualkeyboard} >> $out/nix-support/propagated-user-env-packages
     '';
 
-    meta = with lib; {
+    meta = {
       description = "Series of modern looking themes for SDDM.";
       homepage = "https://github.com/samuelskovbakke/hyprddm";
-      license = licenses.gpl3;
-      platforms = platforms.linux;
+      license = lib.licenses.gpl3;
+      platforms = lib.platforms.linux;
     };
   }

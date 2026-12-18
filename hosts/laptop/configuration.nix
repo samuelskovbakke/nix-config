@@ -6,7 +6,6 @@
   imports = [
     /etc/nixos/hardware-configuration.nix
     ./local-packages.nix
-    ./sddm-theme.nix
     ../../nixos/modules/common
     ../../nixos/modules/desktop
     ../../nixos/modules/gaming
@@ -47,11 +46,16 @@
   };
 
   gpu.nvidia.enable = true;
-  # gpu.amd.enable = true;
 
   desktop = {
     niri.enable = true;
     shell = "noctalia";
     displayManager.noctalia-greeter.enable = true;
+    /*
+    displayManager.sddm = {
+      enable = true;
+      hyprddm.variant = "jake_the_dog"; # whatever that host used in its sddm-theme.nix
+    };
+    */
   };
 }

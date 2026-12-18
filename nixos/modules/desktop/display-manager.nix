@@ -20,6 +20,35 @@ in {
         default = "hyprddm";
         description = "Which SDDM theme to use.";
       };
+      hyprddm = {
+        variant = lib.mkOption {
+          type = lib.types.enum [
+            "astronaut"
+            "chainsaw_fury"
+            "cloud"
+            "cybermonk"
+            "ghost"
+            "hyprland_kath"
+            "jake_the_dog"
+            "japanese_aesthetic"
+            "neon_jinx"
+            "pixel_sakura"
+            "pixel_sakura_static"
+            "post-apocalyptic_hacker"
+            "purple_leaves"
+            "renzu"
+            "savage"
+            "starman"
+          ];
+          default = "astronaut";
+          description = "Which hyprddm sub-theme to use.";
+        };
+        themeConfig = lib.mkOption {
+          type = lib.types.nullOr (lib.types.attrsOf lib.types.attrs);
+          default = null;
+          description = "Overrides written to <variant>.conf.user.";
+        };
+      };
     };
     noctalia-greeter.enable = lib.mkOption {
       type = lib.types.bool;
@@ -102,6 +131,15 @@ in {
 
         (lib.mkIf (cfg.sddm.theme == "tokyonight") {
           theme = "${import ./assets/sddm/sddm-tokyonight-theme.nix {inherit pkgs;}}";
+        })
+      ];
+    })
+
+    (lib.mkIf (cfg.sddm.enable && cfg.sddm.theme == "hyprddm") {
+      environment.systemPackages = [
+        (pkgs.callPackage ./hyprddm.nix {
+          theme = cfg.sddm.hyprddm.variant;
+          themeConfig = cfg.sddm.hyprddm.themeConfig;
         })
       ];
     })
