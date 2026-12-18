@@ -4,7 +4,6 @@
     ./mime.nix
     ./niri
     ./packages
-    ./steamvr.nix
     ./stylix.nix
   ];
 }
