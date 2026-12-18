@@ -1,14 +1,12 @@
 {
   pkgs,
   host,
-  config,
   ...
 }: {
   imports = [
     /etc/nixos/hardware-configuration.nix
     ./extra-mnts.nix
     ./local-packages.nix
-    ./sddm-theme.nix
     ../../nixos/modules/common
     ../../nixos/modules/desktop
     ../../nixos/modules/gaming
@@ -24,15 +22,16 @@
     # Enable "Silent boot"
     consoleLogLevel = 3;
     kernelParams = [
-      # "quiet"
-      # "splash" # "splash" is needed for plymouth to display the splash animation
-      # "rd.udev.log_level=3"
-      # "rd.systemd.show_status=auto"
+      "quiet"
+      "splash" # "splash" is needed for plymouth to display the splash animation
+      "rd.udev.log_level=3"
+      "rd.systemd.show_status=auto"
       "amdgpu.gpu_recovery=1" # Enables GPU reset/recovery when the GPU hangs
       "amdgpu.lockup_timeout=10000" # Sets the timeout in milliseconds before the driver considers the GPU "locked up" and triggers recovery
       "amdgpu.vm_update_mode=3" # Should help with FH6 stuttering issue
     ];
 
+    # For the Steam Frame dongle to work
     extraModprobeConfig = ''
       options cfg80211 ieee80211_regdom=DK
     '';
@@ -52,23 +51,19 @@
     # Hide the OS choice for bootloaders.
     # It's still possible to open the bootloader list by pressing any key
     # It will just not appear on screen unless a key is pressed
-    loader.timeout = null;
+    loader.timeout = 5; # set to `null` to have it wait for input
 
     kernelPackages = pkgs.linuxPackages_zen;
-    # kernelPackages = pkgs.linuxPackages_latest;
   };
 
   services.upower.enable = true;
   hardware.i2c.enable = true;
 
-  # gpu.nvidia.enable = true;
   gpu.amd.enable = true;
 
   desktop = {
     shell = "noctalia";
     niri.enable = true;
     displayManager.noctalia-greeter.enable = true;
-    # hyprland.enable = true;
-    # kde.enable = true;
   };
 }
